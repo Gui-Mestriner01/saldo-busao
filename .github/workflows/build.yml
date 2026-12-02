@@ -24,6 +24,9 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.11.1"
+      - name: Gerar sons
+        working-directory: /tmp/proj/saldo-busao
+        run: python3 ferramentas/gerar_sons.py app/src/main/res/raw
       - name: Compilar APK
         working-directory: /tmp/proj/saldo-busao
         run: gradle :app:assembleRelease --no-daemon --stacktrace
@@ -36,6 +39,6 @@ jobs:
       - name: Publicar release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.1-build${{ github.run_number }}
+          tag_name: v1.3-build${{ github.run_number }}
           name: Saldo do Busão (build ${{ github.run_number }})
           files: SaldoBusao.apk
