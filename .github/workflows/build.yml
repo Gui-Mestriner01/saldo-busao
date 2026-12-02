@@ -15,6 +15,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Extrair projeto
         run: |
+          if [ -f projeto.b64 ]; then base64 -d projeto.b64 > projeto.tar.xz; fi
           mkdir -p /tmp/proj
           tar -xJf projeto.tar.xz -C /tmp/proj
       - uses: actions/setup-java@v4
@@ -24,7 +25,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.11.1"
-      - name: Gerar sons
+      - name: Gerar sons e baixar fonte
         working-directory: /tmp/proj/saldo-busao
         run: python3 ferramentas/gerar_sons.py app/src/main/res/raw
       - name: Compilar APK
@@ -39,6 +40,6 @@ jobs:
       - name: Publicar release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.3-build${{ github.run_number }}
+          tag_name: v1.4-build${{ github.run_number }}
           name: Saldo do Busão (build ${{ github.run_number }})
           files: SaldoBusao.apk
